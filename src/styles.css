@@ -1,0 +1,136 @@
+@import 'tailwindcss' source('../');
+@import '@fontsource-variable/fraunces';
+@import '@fontsource-variable/figtree';
+@plugin "@tailwindcss/typography";
+
+/*
+ * BRAND COLOURS
+ * Change these values to adjust the colour scheme across the whole site.
+ * Use them in classes like `bg-navy-900`, `text-teal-300`, `border-mist`.
+ */
+@theme {
+  --color-navy-950: #09142b;
+  --color-navy-900: #0f1f3d;
+  --color-navy-800: #172c52;
+  --color-navy-700: #243d69;
+  --color-navy-600: #3a5282;
+  --color-teal-100: #e2f3f0;
+  --color-teal-200: #c3e6e0;
+  --color-teal-300: #8fd0c5;
+  --color-teal-400: #5fb3a8;
+  --color-teal-600: #2f7f74;
+  --color-teal-700: #236a61;
+  --color-ink: #15223d;
+  --color-slate: #4d5b74;
+  --color-mist: #e6ebf2;
+  --color-paper: #f6f8fb;
+
+  --font-display: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Figtree Variable', 'Segoe UI', Roboto, Helvetica, Arial,
+    sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-white font-sans text-ink antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display;
+    font-optical-sizing: auto;
+    letter-spacing: -0.01em;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-teal-400);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  ::selection {
+    background: var(--color-teal-200);
+    color: var(--color-navy-900);
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
+  .eyebrow {
+    @apply text-xs font-semibold tracking-[0.18em] uppercase;
+  }
+  .btn {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 text-[15px] font-semibold transition duration-200 active:scale-[0.98];
+  }
+  .btn-primary {
+    @apply bg-teal-400 text-navy-950 hover:bg-teal-300;
+  }
+  .btn-ghost {
+    @apply border border-white/25 text-white hover:border-teal-300 hover:text-teal-300;
+  }
+  .btn-dark {
+    @apply bg-navy-900 text-white hover:bg-navy-700;
+  }
+  .link {
+    @apply font-medium text-teal-700 underline decoration-teal-400/60 decoration-2 underline-offset-4 hover:decoration-teal-700;
+  }
+  .grain {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.06'/%3E%3C/svg%3E");
+  }
+}
+
+/* Article text styling lives in src/lib/ui.ts (proseGuide) */
+.prose-guide table {
+  display: block;
+  overflow-x: auto;
+}
+.prose-guide thead th:first-child {
+  border-top-left-radius: 10px;
+}
+.prose-guide thead th:last-child {
+  border-top-right-radius: 10px;
+}
+
+/* Gentle entrance animation, disabled for people who prefer reduced motion */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.rise {
+  animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.rise-1 {
+  animation-delay: 0.08s;
+}
+.rise-2 {
+  animation-delay: 0.16s;
+}
+.rise-3 {
+  animation-delay: 0.24s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+.prose-guide li::marker {
+  color: var(--color-teal-600);
+}

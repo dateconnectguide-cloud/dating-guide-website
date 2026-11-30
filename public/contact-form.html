@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+  <head><meta charset="utf-8" /><meta name="robots" content="noindex" /><title>Contact form registration</title></head>
+  <body>
+    <form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input type="hidden" name="form-name" value="contact" />
+      <input name="name" />
+      <input name="email" type="email" />
+      <select name="subject">
+        <option>General question</option>
+        <option>Suggest a topic</option>
+        <option>Correction or update</option>
+        <option>Partnership enquiry</option>
+      </select>
+      <textarea name="message"></textarea>
+      <input name="consent" type="checkbox" value="yes" />
+      <input name="bot-field" />
+    </form>
+  </body>
+</html>
