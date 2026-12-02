@@ -9,21 +9,21 @@
  * Use them in classes like `bg-navy-900`, `text-teal-300`, `border-mist`.
  */
 @theme {
-  --color-navy-950: #09142b;
-  --color-navy-900: #0f1f3d;
-  --color-navy-800: #172c52;
-  --color-navy-700: #243d69;
-  --color-navy-600: #3a5282;
-  --color-teal-100: #e2f3f0;
-  --color-teal-200: #c3e6e0;
-  --color-teal-300: #8fd0c5;
-  --color-teal-400: #5fb3a8;
-  --color-teal-600: #2f7f74;
-  --color-teal-700: #236a61;
-  --color-ink: #15223d;
-  --color-slate: #4d5b74;
-  --color-mist: #e6ebf2;
-  --color-paper: #f6f8fb;
+  --color-navy-950: #1F171C;
+  --color-navy-900: #30252B;
+  --color-navy-800: #42303A;
+  --color-navy-700: #5A424E;
+  --color-navy-600: #7A5A68;
+  --color-teal-100: #FDEEF2;
+  --color-teal-200: #FADCE6;
+  --color-teal-300: #F5B8CC;
+  --color-teal-400: #E88AA9;
+  --color-teal-600: #D95780;
+  --color-teal-700: #B83A62;
+  --color-ink: #1F171C;
+  --color-slate: #8A7A82;
+  --color-mist: #FDEEF2;
+  --color-paper: #FFF9FA;
 
   --font-display: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
   --font-sans: 'Figtree Variable', 'Segoe UI', Roboto, Helvetica, Arial,
@@ -35,9 +35,10 @@
     scroll-behavior: smooth;
   }
   body {
-    @apply bg-white font-sans text-ink antialiased;
-    text-rendering: optimizeLegibility;
-  }
+  @apply bg-white font-sans text-ink antialiased;
+  background-color: #FFF5F7;
+  text-rendering: optimizeLegibility;
+}
   h1,
   h2,
   h3 {
