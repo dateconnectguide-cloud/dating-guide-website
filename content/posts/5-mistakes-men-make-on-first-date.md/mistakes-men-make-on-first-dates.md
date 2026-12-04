@@ -1,6 +1,7 @@
 ---
 title: "5 Mistakes Men Make on First Dates (And How to Fix Them)"
 description: "Avoid these 5 common first date mistakes men make. Learn what women actually notice and how to make a great first impression."
+summary: "5 small mistakes that kill attraction on a first date — and how to avoid them."
 date: "2026-12-04"
 image: "/images/first-date-coffee.jpg"
 tags: ["dating", "first date", "relationships"]
