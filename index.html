@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Practical dating advice, first-date confidence, communication tips and healthier relationships.">
+  <meta name="theme-color" content="#fff8f5">
+  <title>Dating Guide | Better Advice. Healthier Relationships.</title>
+  <style>
+    :root{
+      --ink:#281c24;--muted:#6f6267;--pink:#e93670;--pink-dark:#c9275b;
+      --cream:#fff8f5;--blush:#fde8e8;--line:#f0dfdc;--white:#fff;
+      --shadow:0 12px 34px rgba(71,35,48,.09)
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.65 Arial,Helvetica,sans-serif}
+    a{color:inherit;text-decoration:none}
+    img{display:block;max-width:100%}
+    .wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+    header{background:rgba(255,250,248,.96);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10;backdrop-filter:blur(12px)}
+    .nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{display:flex;align-items:center;gap:10px;font-family:Georgia,serif;font-weight:700;font-size:1.45rem;letter-spacing:-.5px}
+    .brand-mark{width:39px;height:39px;border-radius:50% 50% 50% 12%;display:grid;place-items:center;background:var(--pink);color:white;font-family:Arial;font-size:22px;transform:rotate(-8deg)}
+    .brand span:last-child{color:var(--pink)}
+    nav{display:flex;align-items:center;gap:26px;font-size:.92rem;font-weight:700}
+    nav a:hover{color:var(--pink)}
+    .search{width:40px;height:40px;border:0;border-radius:13px;background:var(--pink);color:#fff;font-size:20px;cursor:pointer}
+    .hero{position:relative;overflow:hidden;min-height:430px;background:#f9e6e3}
+    .hero-photo{position:absolute;inset:0 0 0 42%;background:
+      linear-gradient(90deg,#f9e6e3 0%,rgba(249,230,227,.35) 25%,rgba(249,230,227,0) 55%),
+      url('https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=1500&q=85') center 42%/cover no-repeat}
+    .hero-inner{position:relative;z-index:1;min-height:430px;display:flex;align-items:center}
+    .hero-copy{width:min(530px,58%);padding:54px 0}
+    .eyebrow{color:var(--pink-dark);font-size:.78rem;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+    h1,h2,.card h3{font-family:Georgia,'Times New Roman',serif}
+    h1{font-size:clamp(2.7rem,5.2vw,4.5rem);line-height:1.06;letter-spacing:-1.8px;margin:15px 0 18px}
+    .hero-copy p{font-size:1.08rem;color:#57494f;max-width:480px}
+    .btn{display:inline-flex;align-items:center;gap:9px;background:var(--pink);color:#fff;padding:13px 22px;border-radius:999px;font-weight:800;margin-top:14px;box-shadow:0 8px 18px rgba(233,54,112,.2)}
+    .btn:hover{background:var(--pink-dark);transform:translateY(-1px)}
+    section{padding:66px 0}
+    .section-head{text-align:center;max-width:680px;margin:0 auto 32px}
+    h2{font-size:clamp(2rem,4vw,2.8rem);line-height:1.15;margin:8px 0 12px;letter-spacing:-.8px}
+    .section-head p,.muted{color:var(--muted)}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+    .card{overflow:hidden;background:#fff;border:1px solid var(--line);border-radius:17px;box-shadow:0 5px 18px rgba(71,35,48,.045);transition:transform .2s,box-shadow .2s}
+    .card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+    .card img{width:100%;height:185px;object-fit:cover}
+    .card-body{padding:18px 19px 21px}
+    .tag{display:inline-block;background:#fff0f2;color:var(--pink-dark);border-radius:30px;padding:5px 10px;font-size:.72rem;font-weight:800;letter-spacing:.5px}
+    .card h3{font-size:1.25rem;line-height:1.25;margin:12px 0 8px}
+    .card p{color:var(--muted);font-size:.94rem;margin:0 0 13px}
+    .read{color:var(--pink);font-weight:800;font-size:.92rem}
+    .read:hover{color:var(--pink-dark)}
+    .feature{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+    .feature-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+    .feature-photo{width:100%;height:370px;object-fit:cover;border-radius:22px;box-shadow:var(--shadow)}
+    .tips{padding:0;list-style:none}
+    .tips li{padding:11px 0;border-bottom:1px solid var(--line);color:#55484e}
+    .tips li:before{content:"✓";color:var(--pink);font-weight:900;margin-right:12px}
+    .newsletter{background:linear-gradient(110deg,#fde8e8,#fff0ee);border-radius:22px;padding:30px;display:flex;align-items:center;justify-content:center;gap:22px;text-align:left}
+    .mail-icon{width:58px;height:58px;flex:0 0 58px;border-radius:50%;background:#d95b82;color:white;display:grid;place-items:center;font-size:26px}
+    .newsletter h3{font-family:Georgia,serif;margin:0 0 3px;font-size:1.25rem}
+    .newsletter p{margin:0;color:var(--muted);font-size:.9rem}
+    .subscribe{display:flex;gap:8px;margin-top:12px}
+    .subscribe input{min-width:0;width:250px;border:1px solid #eadcda;border-radius:10px;padding:12px 13px;font:inherit;background:white}
+    .subscribe button{border:0;border-radius:10px;padding:0 19px;background:var(--pink);color:#fff;font-weight:800;cursor:pointer}
+    .about{text-align:center;max-width:720px;margin:auto}
+    footer{background:#17243b;color:#fff;padding:30px 0 20px}
+    .footer-top{display:flex;justify-content:space-between;align-items:center;gap:20px;padding-bottom:20px}
+    footer .brand{color:white}
+    footer .brand span:last-child{color:#ff9ab8}
+    footer p{margin:4px 0;color:#e2dce1;font-size:.88rem}
+    .footer-links{display:flex;gap:18px;flex-wrap:wrap;font-size:.88rem}
+    .copyright{border-top:1px solid #ffffff35;text-align:center;padding-top:16px;margin-top:8px;color:#e2dce1;font-size:.82rem}
+    @media(max-width:800px){
+      nav{gap:13px;font-size:.82rem}
+      .hero-photo{left:30%;opacity:.62}
+      .hero-copy{width:72%}
+      .cards{grid-template-columns:1fr 1fr}
+      .feature-grid{gap:28px}
+    }
+    @media(max-width:600px){
+      .wrap{width:min(100% - 30px,1120px)}
+      .nav{padding:12px 0;flex-wrap:wrap}
+      .brand{font-size:1.25rem}
+      nav{order:3;width:100%;justify-content:space-between;gap:8px;font-size:.78rem}
+      .search{margin-left:auto}
+      .hero,.hero-inner{min-height:480px}
+      .hero-photo{inset:0;background:
+        linear-gradient(90deg,rgba(255,242,239,.96),rgba(255,242,239,.78) 55%,rgba(255,242,239,.25)),
+        url('https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=1000&q=80') center/cover}
+      .hero-copy{width:100%;padding:54px 0}
+      .cards{grid-template-columns:1fr}
+      .card img{height:210px}
+      section{padding:52px 0}
+      .feature-grid{grid-template-columns:1fr}
+      .feature-photo{height:260px}
+      .newsletter{align-items:flex-start;flex-direction:column;text-align:left;padding:24px}
+      .subscribe{width:100%;flex-direction:column}
+      .subscribe input{width:100%}
+      .subscribe button{padding:12px}
+      .footer-top{align-items:flex-start;flex-direction:column}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#" aria-label="Dating Guide home"><span class="brand-mark">♥</span><span>Dating<span>Guide</span></span></a>
+      <nav aria-label="Main navigation">
+        <a href="#">Home</a><a href="#articles">Dating Tips</a><a href="#relationships">Relationships</a><a href="#first-dates">First Dates</a><a href="#about">About</a>
+      </nav>
+      <button class="search" aria-label="Search" onclick="document.getElementById('articles').scrollIntoView({behavior:'smooth'})">⌕</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-photo" role="img" aria-label="Couple enjoying a happy moment together"></div>
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <div class="eyebrow">Better advice. Healthier relationships.</div>
+          <h1>Find Love.<br>Build a Lasting Relationship.</h1>
+          <p>Simple advice. Real tips. A happier you. Feel more confident, communicate openly and build genuine connections.</p>
+          <a class="btn" href="#articles">Explore Our Guides <span>→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section id="articles">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Fresh insights for real life</div>
+          <h2>Popular Articles</h2>
+          <p>Thoughtful, practical advice to help you feel more confident and create stronger connections.</p>
+        </div>
+        <div class="cards">
+          <article class="card" id="first-dates">
+            <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=900&q=85" alt="Two people talking over coffee">
+            <div class="card-body">
+              <span class="tag">FIRST DATES</span>
+              <h3>5 Mistakes Men Make on First Dates (And How to Fix Them)</h3>
+              <p>Avoid common first-date mistakes and learn how to make a thoughtful, genuine first impression.</p>
+              <a class="read" href="article-1.html">Read More →</a>
+            </div>
+          </article>
+          <article class="card" id="relationships">
+            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=900&q=85" alt="Smiling woman portrait">
+            <div class="card-body">
+              <span class="tag">UNDERSTANDING</span>
+              <h3>What Women Really Notice</h3>
+              <p>Discover how kindness, confidence and genuine attention can shape a first impression.</p>
+              <a class="read" href="article-2.html">Read More →</a>
+            </div>
+          </article>
+          <article class="card">
+            <img src="https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?auto=format&fit=crop&w=900&q=85" alt="Couple spending time together">
+            <div class="card-body">
+              <span class="tag">RELATIONSHIPS</span>
+              <h3>How to Keep the Spark Alive</h3>
+              <p>Simple ways to stay connected, show appreciation and keep making time for each other.</p>
+              <a class="read" href="article-3.html">Read More →</a>
+            </div>
+          </article>
+          <article class="card">
+            <img src="https://images.unsplash.com/photo-1499209974431-9dddcece7f88?auto=format&fit=crop&w=900&q=85" alt="Couple walking together">
+            <div class="card-body">
+              <span class="tag">DATING TIPS</span>
+              <h3>7 Signs Someone Is Genuinely Interested In You</h3>
+              <p>Learn to recognise real interest, not mixed signals, through consistent actions.</p>
+              <a class="read" href="article-4.html">Read More →</a>
+            </div>
+          </article>
+          <article class="card">
+            <img src="10-things-dating-couple.jpg" alt="A couple holding hands and enjoying a walk together">
+            <div class="card-body">
+              <span class="tag">HEALTHY RELATIONSHIPS</span>
+              <h3>10 Things You Should Never Ignore When Dating Someone</h3>
+              <p>Learn to recognise important signs involving respect, trust, communication and emotional maturity.</p>
+              <a class="read" href="article-5.html">Read More →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="feature" id="first-date-guide">
+      <div class="wrap feature-grid">
+        <div>
+          <div class="eyebrow">Make a lovely first impression</div>
+          <h2>Small details. Better first dates.</h2>
+          <p class="muted">You don't need a perfect line or an expensive plan. Thoughtful, genuine behaviour helps a date feel comfortable for both people.</p>
+          <ul class="tips">
+            <li>Arrive on time and be present.</li>
+            <li>Listen instead of planning your next response.</li>
+            <li>Ask questions that invite real conversation.</li>
+            <li>Keep your phone away where possible.</li>
+            <li>Be respectful, relaxed and honest about yourself.</li>
+          </ul>
+        </div>
+        <img class="feature-photo" src="https://images.unsplash.com/photo-1511988617509-a57c8a288659?auto=format&fit=crop&w=1100&q=85" alt="Friends enjoying a relaxed conversation">
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="newsletter">
+          <div class="mail-icon">✉</div>
+          <div>
+            <h3>Get Dating Tips in Your Inbox</h3>
+            <p>Weekly advice to help you date better and love deeper.</p>
+            <form class="subscribe" onsubmit="event.preventDefault();alert('Thanks for your interest! Newsletter signup will be connected soon.');">
+              <input type="email" placeholder="Enter your email address" aria-label="Email address" required>
+              <button type="submit">Subscribe</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="wrap about">
+        <div class="eyebrow">A little about us</div>
+        <h2>Better Advice. Healthier Relationships.</h2>
+        <p class="muted">Dating Guide shares practical ideas about dating, confidence and communication. Our aim is to help people approach every connection with respect, honesty and authenticity.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="footer-top">
+        <div>
+          <a class="brand" href="#"><span class="brand-mark">♥</span><span>Dating<span>Guide</span></span></a>
+          <p>Better Advice. Healthier Relationships.</p>
+        </div>
+        <div class="footer-links"><a href="#">Home</a><a href="#articles">Dating Tips</a><a href="#relationships">Relationships</a><a href="#first-dates">First Dates</a><a href="#about">About</a></div>
+      </div>
+      <div class="copyright">© 2026 Dating Guide. All rights reserved.</div>
+    </div>
+  </footer>
+</body>
+</html>
