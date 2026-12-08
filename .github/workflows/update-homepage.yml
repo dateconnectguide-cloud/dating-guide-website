@@ -1,0 +1,118 @@
+
+name: Automatically Update Homepage
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'article-*.html'
+      - '*.jpg'
+      - '*.jpeg'
+      - '*.png'
+      - '*.webp'
+      - '.github/workflows/update-homepage.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  update-homepage:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get website files
+        uses: actions/checkout@v4
+
+      - name: Update article cards
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          from html.parser import HTMLParser
+          import re
+
+          class ArticleParser(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.title = ""
+                  self.description = ""
+                  self.image = ""
+                  self.in_h1 = False
+                  self.in_p = False
+                  self.text = ""
+
+              def handle_starttag(self, tag, attrs):
+                  attrs = dict(attrs)
+                  if tag == "h1" and not self.title:
+                      self.in_h1 = True
+                  if tag == "p" and not self.description:
+                      self.in_p = True
+                  if tag == "img" and not self.image:
+                      self.image = attrs.get("src", "")
+                  if tag == "meta" and attrs.get("name", "").lower() == "description":
+                      self.description = attrs.get("content", "")
+
+              def handle_endtag(self, tag):
+                  if tag == "h1":
+                      self.in_h1 = False
+                  if tag == "p":
+                      self.in_p = False
+
+              def handle_data(self, data):
+                  if self.in_h1:
+                      self.title += data
+                  if self.in_p and not self.description:
+                      self.description += data
+
+          cards = []
+          for path in sorted(Path(".").glob("article-[0-9]*.html"),
+                             key=lambda p: int(re.search(r'article-(\d+)', p.name).group(1))):
+              parser = ArticleParser()
+              parser.feed(path.read_text(encoding="utf-8"))
+              title = parser.title.strip() or path.stem.replace("-", " ").title()
+              description = parser.description.strip() or parser.text.strip()
+              image = parser.image.strip()
+              if not image:
+                  continue
+
+              cards.append(
+                  '<article class="card">'
+                  f'<img src="{image}" alt="{title}">'
+                  '<div class="card-body">'
+                  '<span class="tag">DATING TIPS</span>'
+                  f'<h3>{title}</h3>'
+                  f'<p>{description}</p>'
+                  f'<a class="read" href="{path.name}">Read More →</a>'
+                  '</div></article>'
+              )
+
+          index = Path("index.html")
+          html = index.read_text(encoding="utf-8")
+          start = html.find('<div class="cards">')
+          if start == -1:
+              raise SystemExit('Could not find the homepage article cards.')
+
+          content_start = html.find('>', start) + 1
+          depth = 1
+          pos = content_start
+          token = re.compile(r'<div\b[^>]*>|</div>', re.I)
+
+          while depth and (match := token.search(html, pos)):
+              depth += 1 if match.group().lower().startswith('<div') else -1
+              pos = match.end()
+
+          if depth:
+              raise SystemExit('Could not find the end of the article cards.')
+
+          html = html[:content_start] + '\n' + '\n'.join(cards) + '\n' + html[pos - 6:]
+          index.write_text(html, encoding="utf-8")
+          print(f"Updated homepage with {len(cards)} article cards.")
+          PY
+
+      - name: Save homepage update
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          git diff --cached --quiet || git commit -m "Automatically update homepage articles"
+          git push
+          
